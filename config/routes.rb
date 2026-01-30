@@ -1,10 +1,11 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # Demo endpoints for peraichi-logging
+  get "health", to: "demo#health"
+  get "users/:id", to: "demo#show_user"
+  post "signup", to: "demo#signup"
+  get "error", to: "demo#error_demo"
+  get "slow", to: "demo#slow_operation"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Rails default health check
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end
