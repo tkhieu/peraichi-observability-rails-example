@@ -35,6 +35,11 @@ gem "bootsnap", require: false
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 
+# Peraichi Observability - Local gem reference
+gem "peraichi-logging", path: "../peraichi-observability/packages/ruby/peraichi-logging"
+gem "rails_semantic_logger"
+gem "faraday"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ]
