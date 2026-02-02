@@ -63,6 +63,8 @@ class DemoController < ApplicationController
 
     logger.info "Slow operation completed", duration_ms: duration_ms
 
+    ::HardJob.perform_async("task_for_#{params[:id]}")
+
     render json: {
       message: "Slow operation completed",
       duration_ms: duration_ms,
