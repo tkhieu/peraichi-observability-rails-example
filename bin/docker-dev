@@ -1,0 +1,57 @@
+#!/bin/bash
+set -e
+
+echo "=========================================="
+echo "Starting Docker Development Environment"
+echo "=========================================="
+echo ""
+
+# Color output
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+# Check if docker-compose is available
+if ! command -v docker-compose &> /dev/null; then
+    echo -e "${RED}Error: docker-compose is not installed${NC}"
+    exit 1
+fi
+
+# Check if Docker daemon is running
+if ! docker info &> /dev/null; then
+    echo -e "${RED}Error: Docker daemon is not running${NC}"
+    exit 1
+fi
+
+# Check if .env.development exists
+if [ ! -f .env.development ]; then
+    echo -e "${YELLOW}Warning: .env.development not found${NC}"
+    echo "Run 'bin/docker-setup' first to set up the environment"
+    exit 1
+fi
+
+# Check if containers are already running
+if docker-compose ps | grep -q "Up"; then
+    echo -e "${YELLOW}Services are already running${NC}"
+    echo ""
+    echo "Options:"
+    echo "  • View logs: docker-compose logs -f"
+    echo "  • Restart: docker-compose restart"
+    echo "  • Stop: docker-compose down"
+    echo ""
+    read -p "Do you want to restart services? (y/N) " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        echo "Restarting services..."
+        docker-compose restart
+        echo -e "${GREEN}✓ Services restarted${NC}"
+    fi
+else
+    # Start services
+    echo "Starting all services..."
+    echo ""
+
+    # Start in attached mode to show logs
+    docker-compose up
+fi

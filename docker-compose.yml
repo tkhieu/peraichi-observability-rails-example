@@ -1,0 +1,109 @@
+services:
+  # Redis service for caching, Action Cable, and Sidekiq
+  redis:
+    image: redis:7-alpine
+    container_name: rails-example-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # # Rails web application
+  # web:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #     target: base
+  #   container_name: rails-example-web
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     # Bind mount for development code changes
+  #     - .:/rails
+  #     # Named volumes for gems and node_modules to avoid conflicts
+  #     - bundle_cache:/usr/local/bundle
+  #     # Preserve SQLite database, logs, storage, and tmp
+  #     - ./db:/rails/db
+  #     - ./log:/rails/log
+  #     - ./storage:/rails/storage
+  #     - ./tmp:/rails/tmp
+  #   environment:
+  #     - RAILS_ENV=development
+  #     - REDIS_URL=redis://localhost:6379/0
+  #     - RAILS_MAX_THREADS=5
+  #     - RAILS_LOG_LEVEL=debug
+  #     - RAILS_LOG_TO_STDOUT=true
+  #   command: bundle exec rails server -b 0.0.0.0
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+  #     interval: 30s
+  #     timeout: 5s
+  #     retries: 3
+  #     start_period: 40s
+  #   networks:
+  #     - app-network
+  #   restart: unless-stopped
+  #   stdin_open: true
+  #   tty: true
+
+  # # Sidekiq worker for background jobs
+  # sidekiq:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #     target: base
+  #   container_name: rails-example-sidekiq
+  #   volumes:
+  #     # Bind mount for development code changes
+  #     - .:/rails
+  #     # Named volumes for gems
+  #     - bundle_cache:/usr/local/bundle
+  #     # Preserve SQLite database, logs, storage, and tmp
+  #     - ./db:/rails/db
+  #     - ./log:/rails/log
+  #     - ./storage:/rails/storage
+  #     - ./tmp:/rails/tmp
+  #   environment:
+  #     - RAILS_ENV=development
+  #     - REDIS_URL=redis://localhost:6379/0
+  #     - RAILS_MAX_THREADS=5
+  #     - RAILS_LOG_LEVEL=debug
+  #     - RAILS_LOG_TO_STDOUT=true
+  #   command: bundle exec sidekiq
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #     web:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "ps aux | grep '[s]idekiq' || exit 1"]
+  #     interval: 30s
+  #     timeout: 5s
+  #     retries: 3
+  #     start_period: 30s
+  #   networks:
+  #     - app-network
+  #   restart: unless-stopped
+
+volumes:
+  redis_data:
+    driver: local
+  bundle_cache:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

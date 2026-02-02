@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.3.0"
+ruby "3.3.10"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.1.1"
@@ -15,7 +15,8 @@ gem "puma", ">= 5.0"
 # gem "jbuilder"
 
 # Use Redis adapter to run Action Cable in production
-# gem "redis", ">= 4.0.1"
+gem "redis", ">= 4.0.1"
+gem "hiredis-client"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
@@ -40,6 +41,10 @@ gem "peraichi-logging", path: "../peraichi-observability/packages/ruby/peraichi-
 gem "rails_semantic_logger"
 gem "faraday"
 
+gem 'opentelemetry-sdk', '~> 1.0', require: false
+gem 'opentelemetry-exporter-otlp', '~> 0.26', require: false
+gem 'opentelemetry-propagator-xray', '~> 0.1', require: false
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ]
@@ -51,3 +56,4 @@ group :development do
 
 end
 
+gem "sidekiq", "~> 8.1"

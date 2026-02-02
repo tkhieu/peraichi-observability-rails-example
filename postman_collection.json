@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Peraichi Logging Rails Example",
+    "description": "Demo endpoints for peraichi-logging v0.2.0 capabilities",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Basic logging with correlation ID tracking. Returns status, correlation_id, and timestamp."
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check (Custom Correlation ID)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Request-ID",
+            "value": "my-custom-trace-123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Health check with custom correlation ID via X-Request-ID header."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User (External API)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "1"]
+        },
+        "description": "Fetches user from JSONPlaceholder API. Demonstrates HttpClientLogger middleware with duration tracking."
+      },
+      "response": []
+    },
+    {
+      "name": "Signup (PII Sanitization)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"phone\": \"+81-90-1234-5678\",\n  \"card_number\": \"4532-1234-5678-9010\",\n  \"name\": \"Tanaka Taro\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/signup",
+          "host": ["{{baseUrl}}"],
+          "path": ["signup"]
+        },
+        "description": "Demonstrates PII sanitization. Check logs to see email, phone, and card_number redacted."
+      },
+      "response": []
+    },
+    {
+      "name": "Error Demo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/error",
+          "host": ["{{baseUrl}}"],
+          "path": ["error"]
+        },
+        "description": "Triggers an error to demonstrate error logging with correlation ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Slow Operation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/slow",
+          "host": ["{{baseUrl}}"],
+          "path": ["slow"]
+        },
+        "description": "Simulates a slow operation (500-1500ms) to demonstrate duration tracking in logs."
+      },
+      "response": []
+    }
+  ]
+}

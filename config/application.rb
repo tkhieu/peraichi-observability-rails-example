@@ -30,6 +30,7 @@ module PeraichiObservabilityRailsExample
     config.api_only = true
 
     # Add Peraichi correlation ID middleware for request tracing
+    config.middleware.use Peraichi::Logging::XrayMiddleware
     config.middleware.use Peraichi::Logging::CorrelationIdMiddleware
   end
 end

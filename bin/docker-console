@@ -1,0 +1,32 @@
+#!/bin/bash
+set -e
+
+echo "=========================================="
+echo "Opening Rails Console in Docker"
+echo "=========================================="
+echo ""
+
+# Color output
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+# Check if docker-compose is available
+if ! command -v docker-compose &> /dev/null; then
+    echo -e "${RED}Error: docker-compose is not installed${NC}"
+    exit 1
+fi
+
+# Check if web service is running
+if ! docker-compose ps web | grep -q "Up"; then
+    echo -e "${RED}Error: Web service is not running${NC}"
+    echo "Start the services first with: bin/docker-dev"
+    exit 1
+fi
+
+echo -e "${GREEN}Connecting to Rails console...${NC}"
+echo "Type 'exit' or press Ctrl+D to exit the console"
+echo ""
+
+# Open Rails console in the web container
+docker-compose exec web rails console
