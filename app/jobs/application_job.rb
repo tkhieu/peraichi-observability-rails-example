@@ -13,7 +13,7 @@ class ApplicationJob < ActiveJob::Base
 
   # Log job lifecycle with correlation ID tracking
   before_perform do |job|
-    correlation_id = Peraichi::Logging::CorrelationId.current_id
+    correlation_id = Peraichi::Logging::Current.correlation_id
     SemanticLogger[self.class.name].info(
       message: "Job starting",
       job_id: job.job_id,
@@ -24,7 +24,7 @@ class ApplicationJob < ActiveJob::Base
   end
 
   after_perform do |job|
-    correlation_id = Peraichi::Logging::CorrelationId.current_id
+    correlation_id = Peraichi::Logging::Current.correlation_id
     SemanticLogger[self.class.name].info(
       message: "Job completed",
       job_id: job.job_id,
@@ -35,7 +35,7 @@ class ApplicationJob < ActiveJob::Base
   end
 
   rescue_from(StandardError) do |exception|
-    correlation_id = Peraichi::Logging::CorrelationId.current_id
+    correlation_id = Peraichi::Logging::Current.correlation_id
     SemanticLogger[self.class.name].error(
       message: "Job failed with exception",
       exception: exception,

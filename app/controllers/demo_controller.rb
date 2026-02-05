@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class DemoController < ApplicationController
+  # Only set false if you are sure you don't need params wrapping
+  # wrap_parameters false
+
   # GET /health - Basic logging with correlation ID
   def health
     logger.info "Health check requested", source: "demo"
@@ -68,6 +71,30 @@ class DemoController < ApplicationController
     render json: {
       message: "Slow operation completed",
       duration_ms: duration_ms,
+      correlation_id: Peraichi::Logging::Current.correlation_id
+    }
+  end
+
+  # GET /trigger_active_job - Duration tracking demo
+  def trigger_active_job
+    logger.info "Starting trigger_active_job operation"
+
+    ::TweetNotifierJob.perform_later("Notify for user #{params[:email]}")
+
+    render json: {
+      message: "Active job triggered",
+      correlation_id: Peraichi::Logging::Current.correlation_id
+    }
+  end
+
+  # GET /trigger_sidekiq_job - Duration tracking demo
+  def trigger_sidekiq_job
+    logger.info "Starting trigger_sidekiq_job operation"
+
+    ::HardJob.perform_async("Task for: #{params[:email]}")
+
+    render json: {
+      message: "Sidekiq job triggered",
       correlation_id: Peraichi::Logging::Current.correlation_id
     }
   end

@@ -55,8 +55,9 @@ Sidekiq.configure_client do |config|
 end
 
 # Job error handler with structured logging
+# Sidekiq 8.x error handlers receive 3 arguments: (exception, context_hash, config)
 Sidekiq.configure_server do |config|
-  config.error_handlers << lambda do |exception, ctx_hash|
+  config.error_handlers << lambda do |exception, ctx_hash, _config = nil|
     # ctx_hash includes { job:, jobstr: } in Sidekiq 8.x
     job = ctx_hash[:job] || {}
     correlation_id = job['correlation_id']
