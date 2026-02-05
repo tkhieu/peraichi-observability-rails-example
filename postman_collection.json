@@ -1,16 +1,12 @@
 {
   "info": {
+    "_postman_id": "2d5b1dc3-103a-4d1e-8244-12806c1d9ede",
     "name": "Peraichi Logging Rails Example",
     "description": "Demo endpoints for peraichi-logging v0.2.0 capabilities",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50899585",
+    "_collection_link": "https://go.postman.co/collection/50899585-2d5b1dc3-103a-4d1e-8244-12806c1d9ede?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:3000",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "Health Check",
@@ -19,8 +15,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["health"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
         },
         "description": "Basic logging with correlation ID tracking. Returns status, correlation_id, and timestamp."
       },
@@ -39,8 +39,12 @@
         ],
         "url": {
           "raw": "{{baseUrl}}/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["health"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
         },
         "description": "Health check with custom correlation ID via X-Request-ID header."
       },
@@ -53,8 +57,13 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/users/1",
-          "host": ["{{baseUrl}}"],
-          "path": ["users", "1"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
         },
         "description": "Fetches user from JSONPlaceholder API. Demonstrates HttpClientLogger middleware with duration tracking."
       },
@@ -77,8 +86,12 @@
         },
         "url": {
           "raw": "{{baseUrl}}/signup",
-          "host": ["{{baseUrl}}"],
-          "path": ["signup"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "signup"
+          ]
         },
         "description": "Demonstrates PII sanitization. Check logs to see email, phone, and card_number redacted."
       },
@@ -91,8 +104,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/error",
-          "host": ["{{baseUrl}}"],
-          "path": ["error"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "error"
+          ]
         },
         "description": "Triggers an error to demonstrate error logging with correlation ID."
       },
@@ -104,13 +121,66 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/slow",
-          "host": ["{{baseUrl}}"],
-          "path": ["slow"]
+          "raw": "{{baseUrl}}/slow?id=123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "slow"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "123"
+            }
+          ]
         },
         "description": "Simulates a slow operation (500-1500ms) to demonstrate duration tracking in logs."
       },
       "response": []
+    },
+    {
+      "name": "Trigger Active Job",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/trigger_active_job",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "trigger_active_job"
+          ]
+        },
+        "description": "Simulates a slow operation (500-1500ms) to demonstrate duration tracking in logs."
+      },
+      "response": []
+    },
+    {
+      "name": "Trigger Sidekiq Job",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/trigger_sidekiq_job",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "trigger_sidekiq_job"
+          ]
+        },
+        "description": "Simulates a slow operation (500-1500ms) to demonstrate duration tracking in logs."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
     }
   ]
 }
