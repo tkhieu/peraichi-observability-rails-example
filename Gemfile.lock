@@ -3,7 +3,6 @@ PATH
   specs:
     peraichi-logging (0.2.0)
       activesupport (>= 6.0)
-      faraday (>= 1.0, < 3.0)
       semantic_logger (~> 4.15)
 
 GEM

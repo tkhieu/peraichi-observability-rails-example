@@ -4,6 +4,7 @@
 # https://github.com/sidekiq/sidekiq/wiki/Advanced-Options
 
 require "peraichi/logging/sidekiq"
+require "active_job/queue_adapters/sidekiq_adapter"
 
 # Redis connection configuration
 redis_url = ENV.fetch('REDIS_URL', 'redis://localhost:6379/1')
